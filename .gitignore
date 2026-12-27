@@ -1,0 +1,17 @@
+.atl/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+*.blend[0-9]*
+*.blend
+!examples/Camera-Techniques.blend
+*.zip
+*.log
+*.pem
+*.key
+.env*
+renders/
+dist/
+node_modules/
+test-results/
