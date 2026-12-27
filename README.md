@@ -1,4 +1,4 @@
-# Camera Techniques
+# ![Camera Techniques by LordRasier](media/banner.png)
 
 **Make the next jump, threat or turn easier to read.** This Codex skill pairs 36 gameplay camera techniques with six-second animations, implementation notes and editable Blender scenes.
 
