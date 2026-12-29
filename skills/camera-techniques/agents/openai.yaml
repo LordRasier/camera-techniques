@@ -1,4 +1,4 @@
 interface:
   display_name: "Camera Techniques"
-  short_description: "Design, test and animate gameplay cameras in 2D and 3D"
-  default_prompt: "Use $camera-techniques to diagnose this gameplay camera and test the framing with a Blender study."
+  short_description: "Frame gameplay and blend 2D, third- and first-person views"
+  default_prompt: "Use $camera-techniques to diagnose my gameplay camera, design a smooth view transition and verify it on the same route."

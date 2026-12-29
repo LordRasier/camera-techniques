@@ -13,23 +13,52 @@ class GalleryTests(unittest.TestCase):
         readme = (ROOT / 'README.md').read_text(encoding='utf-8')
         study = (SKILL / 'references/study.md').read_text(encoding='utf-8')
         self.assertEqual((ROOT / 'LICENSE').read_bytes(), (SKILL / 'LICENSE').read_bytes())
-        self.assertEqual(len(list((ROOT / 'media/gallery').glob('*.gif'))), 36)
-        self.assertEqual(len(list((ROOT / 'media/clips').glob('*.mp4'))), 36)
-        for n in range(1, 37):
+        self.assertEqual(len(list((ROOT / 'media/gallery').glob('*.gif'))), 38)
+        self.assertEqual(len(list((ROOT / 'media/clips').glob('*.mp4'))), 38)
+        for n in range(1, 39):
             tag = f'{n:02}'
             with self.subTest(study=tag):
-                recipe = re.search(r'\| ' + tag + r' \| \[([^\]]+)\]\(([^)]+)\)', study)
-                self.assertIsNotNone(recipe)
-                self.assertIn('skills/camera-techniques/references/' + recipe[2], readme)
-                self.assertIn(tag + ' ' + recipe[1], readme)
+                if n >= 37:
+                    rigs = (SKILL / 'references/rigs.md').read_text(encoding='utf-8')
+                    heading = re.search(r'^## (' + tag + ' .+)$', rigs, re.M)
+                    self.assertIsNotNone(heading)
+                    title = heading[1]
+                    ref = 'rigs.md#' + title.lower().replace(' ', '-')
+                else:
+                    recipe = re.search(r'\| ' + tag + r' \| \[([^\]]+)\]\(([^)]+)\)', study)
+                    self.assertIsNotNone(recipe)
+                    title, ref = tag + ' ' + recipe[1], recipe[2]
+                self.assertIn('skills/camera-techniques/references/' + ref, readme)
+                self.assertIn(title, readme)
                 gif, = (ROOT / 'media/gallery').glob(tag + '-*.gif')
                 self.assertIn('media/gallery/' + gif.name, readme)
                 self.assertIn('media/clips/' + gif.stem + '.mp4', readme)
                 with gif.open('rb') as stream:
                     self.assertIn(stream.read(6), (b'GIF87a', b'GIF89a'))
 
+    def test_player_continuity(self):
+        from json import loads
+        model = loads((ROOT / 'drone/player.json').read_text(encoding='utf-8'))
+        self.assertEqual(model['source'], '28_PlayerArt')
+        self.assertEqual(len(model['parts']), 13)
+        for path in ('README.md', 'AGENTS.md', 'drone/README.md', 'skills/camera-techniques/SKILL.md'):
+            with self.subTest(document=path):
+                self.assertIn('PlayerArt', (ROOT / path).read_text(encoding='utf-8'))
+        sheet = (ROOT / 'media/player-reference.png').read_bytes()
+        self.assertTrue(sheet.startswith(b'\x89PNG'))
+        self.assertGreaterEqual(int.from_bytes(sheet[16:20], 'big'), 1200)
+
+    def test_drone(self):
+        self.assertGreater((ROOT / 'examples/Overlook.blend').stat().st_size, 10000)
+        html = (ROOT / 'demo/overlook.html').read_text(encoding='utf-8')
+        self.assertNotRegex(html, r'(?i)(?:src|href)="https?://')
+        for token in ['data-mode="auto"', 'data-mode="sky"', 'data-mode="eyes"', 'data-mode="shoulder"', 'Three.js']:
+            self.assertIn(token, html)
+        for gif in (ROOT / 'media/gallery').glob('3[78]*.gif'):
+            self.assertLess(gif.stat().st_size, 10_000_000)
+
     def test_links(self):
-        for doc in [ROOT / 'README.md', *SKILL.rglob('*.md')]:
+        for doc in [ROOT / 'README.md', ROOT / 'drone/README.md', *SKILL.rglob('*.md')]:
             for ref in re.findall(r'\]\(([^)]+)\)', doc.read_text(encoding='utf-8')):
                 if ref.startswith('https://'):
                     continue
@@ -46,10 +75,10 @@ class GalleryTests(unittest.TestCase):
     def test_offline_player(self):
         html = (ROOT / 'demo/index.html').read_text(encoding='utf-8')
         self.assertNotRegex(html, r'(?i)(?:src|href)="https?://')
-        self.assertEqual(html.count('data:image/jpeg;base64,'), 36)
+        self.assertEqual(html.count('data:image/jpeg;base64,'), 38)
         clips = sorted((ROOT / 'media/clips').glob('*.mp4'))
         embedded = re.findall(r'data:video/mp4;base64,([A-Za-z0-9+/=]+)', html)
-        self.assertEqual(len(embedded), 36)
+        self.assertEqual(len(embedded), 38)
         for clip, data in zip(clips, embedded):
             with self.subTest(clip=clip.name):
                 self.assertEqual(clip.read_bytes(), base64.b64decode(data, validate=True))

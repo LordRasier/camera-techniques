@@ -4,70 +4,42 @@
 
 ## 10 Orbit & Recenter
 
-**Use** Allow a deliberate look around the character, then restore travel framing.
+Orbit pivot with yaw and pitch. After a real-input deadband and idle delay, turn along shortest arc to stable travel heading. Cap speed, allow disabling and hold undefined heading.
 
-**Build** Drive yaw and pitch around a pivot. Restart the idle timer on real look input. Recenter by the shortest angular difference to a stable heading.
-
-**Tune** Use deadband, idle delay, angular speed, and an option to disable automatic return. Avoid idle drift when facing is undefined.
-
-**Verify** Look sideways, wait, then interrupt the return. Check the ±180° boundary and tight corners. The next input must win immediately.
+**Check** Look aside, wait, interrupt return immediately. Test ±180° and corners.
 
 ## 11 Shoulder Switch
 
-**Use** See past cover from either side.
+Mirror shoulder laterally in aim space around fixed focus. Sweep entire swap, compress blocked arms. Tune width and duration. Recompute muzzle path independently.
 
-**Build** Mirror the lateral shoulder offset in the aim frame, preserving the current focus. Sweep the entire transition and shorten the arm when either side is blocked.
-
-**Tune** Tune side width and swap time. Recompute the actual shot ray from the muzzle to the aim point separately.
-
-**Verify** Swap both ways at a pillar. Inspect top and bottom clearance throughout, then test the case where the camera can see a target but the muzzle cannot.
+**Check** Swap both ways at pillar. Check upper/lower clearance and camera-visible but muzzle-blocked shots.
 
 ## 12 Target Framing
 
-**Use** Keep a moving group legible while their separation changes.
+Fit included members' padded bounds. Expand 2D rectangle or use [corner fit](foundations.md) within dolly/lens limits. Widen promptly, delay tightening. Split independent players via #36 if needed.
 
-**Build** Fit projected subject bounds with padding. In 2D expand the visible rectangle. In 3D use the group fit in foundations and respect maximum dolly and lens limits.
-
-**Tune** Give group members explicit inclusion rules. Zoom out promptly and delay zooming in to avoid breathing. Fall back to #36 for independent players.
-
-**Verify** Send the second target sideways and toward the camera. Check closest corners and apparent subject size with an extra distant outlier.
+**Check** Move second actor sideways and nearer. Check nearest corners and readable size with distant outlier.
 
 ## 26 Aim-Driven Framing
 
-**Use** Provide context in the aim direction even while retreating.
+While retreating frame the aim direction. Project cursor onto gameplay plane or bound aim ray. Blend toward hit with screen-space cap. Filter stick noise. Handle misses at finite range. Use previous stable transform to avoid feedback.
 
-**Build** Project the cursor onto the gameplay plane or use an aim ray at a bounded distance. Blend toward that world point, limiting displacement in screen space.
-
-**Tune** Filter small stick noise, clamp range and handle the no-hit case. Use a stable previous camera transform to avoid cursor feedback.
-
-**Verify** Walk left while sighting right. Verify the reticle still reaches the intended point and the pilot remains readable at maximum aim.
+**Check** Walk left aiming right. Verify reticle reaches intended point and pilot stays legible at extremes.
 
 ## 27 Gravity Alignment
 
-**Use** Preserve a meaningful down direction when gravity changes.
+Up = negative normalized gravity. Retain up in zero gravity. Project heading on new tangent plane. Interpolate stable attitude with explicit half-turn axis, bounded roll and optional comfort horizon.
 
-**Build** Compute local up from the negative normalized gravity vector. Project forward onto the new tangent plane and interpolate a stable orientation. Keep the last up vector in zero gravity.
-
-**Tune** Limit roll rate and handle a half-turn with an explicit rotation axis. Provide a comfort alternative when full horizon rotation is optional.
-
-**Verify** Cross a floor-to-wall transition both ways. Inspect contact, horizon and input reference during the turn. The study rolls the view through 90 degrees.
+**Check** Traverse floor↔wall. Check support, horizon and input frame. Study rolls 90°.
 
 ## 30 Control Frame Preservation
 
-**Use** Prevent a cut from reversing held movement.
+Capture pre-cut input basis and held direction with movement owner. Preserve world travel through release or intentional redirection, or blend the basis without reversing. Tune release deadband and handoff angle. Respect tank controls and existing mappings.
 
-**Build** Capture the pre-cut input basis and held direction. Retain it until stick release or deliberate redirection, or smoothly hand off while preserving travel. Synchronize this with the movement owner.
-
-**Tune** Tune release deadband and the handoff angle. Preserve deliberate tank controls. Changing the input map is a gameplay decision.
-
-**Verify** Hold forward across both angles. Verify the world displacement stays on the same route past the cut. Release and press again. The baked route illustrates the desired result.
+**Check** Hold forward through both angles. Check path beyond cut. Release and re-press. Study path is baked.
 
 ## 31 Pitch-Based Distance
 
-**Use** Recover spatial context when the player looks down.
+Map pitch to boom and optional FOV curves before collision. Bound arm for shallow angles and readable subject size. Keep compressed length out of pitch control.
 
-**Build** Map pitch to a boom-distance curve and optionally a separate field-of-view curve. Evaluate these before collision resolution. Keep pitch control independent of the resolved arm length.
-
-**Tune** Choose a minimum arm for low angles and a maximum that preserves actor size. Avoid feedback from roof compression into pitch.
-
-**Verify** Sweep from low to high and back while stationary. Check a low roof, release from obstruction and continuity at curve knots.
+**Check** Sweep pitch both ways at rest, under roof and on exit. Check curve knots.

@@ -1,8 +1,29 @@
 # ![Camera Techniques by LordRasier](media/banner.png)
 
-**Make the next jump, threat or turn easier to read.** This Codex skill pairs 36 gameplay camera techniques with six-second animations, implementation notes and editable Blender scenes.
+**Make the next jump, threat or turn easier to read.** Explore 38 gameplay camera techniques with animated examples, implementation notes and editable Blender scenes.
 
-[Offline comparison player](demo/index.html) · [36 studies](#gallery) · [Overview video](media/Camera-Techniques.mp4) · [Blender project](examples/Camera-Techniques.blend) · [Install](#install)
+[Interactive drone demo](demo/overlook.html) · [Compare all 38](demo/index.html) · [Gallery](#gallery) · [Blender projects](#edit-in-blender) · [Install](#install)
+
+## From the bridge to the drone
+
+A gap stops the pilot at the fork. Look up to find a survey drone, follow it above the bridge and spot the gold relay on the left. The camera returns as the pilot rounds the corner. Both takes use exactly the same animated route.
+
+| [37 First Person](skills/camera-techniques/references/rigs.md#37-first-person) · [MP4](media/clips/37-first-person.mp4) | [38 Dynamic Rig Transitions](skills/camera-techniques/references/rigs.md#38-dynamic-rig-transitions) · [MP4](media/clips/38-dynamic-rig-transitions.mp4) |
+| --- | --- |
+| ![The view enters the pilot's eyes, crosses the gap and follows the drone.](media/gallery/37-first-person.gif) | ![The camera rises from the pilot's shoulder and returns along the alternate route.](media/gallery/38-dynamic-rig-transitions.gif) |
+| Follow the jump with a level horizon. The suspension moves independently of the eye point. | Keep the fork in sight while the drone takes over. Watch the pilot lean into the return. |
+
+The GIFs show different excerpts. For a synchronized comparison, open **37** in [Camera Lab](demo/index.html) and select **Compare**. Each full take runs for 15 seconds at 60 fps.
+
+Download [Overlook](demo/overlook.html) and open it locally in a WebGL 2 browser. Pause at **Ascent**, select **Drone**, then select **Eyes** before the transition finishes. The new move starts from the current view. Select **Sequence** to rejoin the shot.
+
+[Edit both takes in Blender](examples/Overlook.blend) · [Animation controls and build instructions](drone/README.md)
+
+## The pilot across all 38 studies
+
+![The same dark gray cube from the front, three-quarter view, side and rear.](media/player-reference.png)
+
+Each skill page uses the same **PlayerArt** model whenever the pilot appears. The hull, visor, lime eyes, vents and three roof stripes stay consistent. The pilot shifts its gaze, leans into turns and compresses on landing. [Reuse the model and verify continuity](drone/README.md#shared-pilot).
 
 ## Follow the swing
 
@@ -14,9 +35,9 @@ Watch the horizon as the pilot passes through the bottom of the swing. The camer
 
 ## Compare two cameras
 
-Download [Camera Lab](demo/index.html) as a raw HTML file and open it locally. The player contains all 36 clips and works offline. Choose **05 Vertical Framing**, select **Compare**, then choose **24 Platform Snapping**. At **0.5×**, watch the platform edge as the pilot takes off. In 05 the view moves during tall jumps. In 24 it waits for the landing.
+Download [Camera Lab](demo/index.html) as a raw HTML file and open it locally. The player contains all 38 clips and works offline. Choose **05 Vertical Framing**, select **Compare**, then choose **24 Platform Snapping**. At **0.5×**, watch the platform edge as the pilot takes off. In 05 the view moves during tall jumps. In 24 it waits for the landing. With clips of different lengths, the second video changes speed to match the first video's relative progress.
 
-The [54-second overview](media/Camera-Techniques.mp4) shows four examples at a time. The [study map](skills/camera-techniques/references/study.md) lists sample frames for every clip.
+The [54-second overview](media/Camera-Techniques.mp4) and [study map](skills/camera-techniques/references/study.md) cover studies 01–36. The [Overlook timeline](drone/README.md) covers 37–38.
 
 ## Gallery
 
@@ -163,7 +184,7 @@ Expand a group to see its loops. Each title links to implementation guidance, tu
 2. Check that the installed path ends in `skills/camera-techniques/SKILL.md`.
 3. Start a new Codex session and invoke `$camera-techniques`.
 
-The skill works independently. You only need Blender to edit or regenerate the scenes.
+The skill works independently. The bundled HTML files run offline. See the [Overlook toolchain](drone/README.md) to rebuild the new examples.
 
 ## Try a prompt
 
@@ -173,7 +194,9 @@ The skill works independently. You only need Blender to edit or regenerate the s
 
 ## Edit in Blender
 
-Open the [editable project](examples/Camera-Techniques.blend) in Blender 5.2.3 LTS. Choose a numbered scene and press **Space** in camera view. Each study runs for 300 frames at 50 fps. Frame 301 closes the loop outside playback.
+For **37–38**, open [Overlook.blend](examples/Overlook.blend). Switch scenes and press **Space** in camera view. Each scene runs for 900 frames at 60 fps. The camera and pilot have separate animation tracks. The WebGL recordings use atmospheric fog and fades. Blender Workbench uses baked colors and visibility keys.
+
+For **01–36**, open the [original project](examples/Camera-Techniques.blend) in Blender 5.2.3 LTS. Choose a numbered scene and press **Space** in camera view. Each study runs for 300 frames at 50 fps. Frame 301 closes the loop outside playback.
 
 **Player** holds the route. **PlayerMotion** controls compression, stretch and bank. Under **PlayerArt**, edit the two eyes, lids, brows and smile. In scene 28, inspect frames 1, 77, 151 and 227. If you change the pilot's height or tilt, update the cable attachment too.
 
@@ -197,6 +220,6 @@ blender -b --factory-startup -noaudio --python-exit-code 1 -P skills/camera-tech
 
 ## Credits and license
 
-[Daniel Davis’s camera study](https://www.linkedin.com/feed/update/urn:li:activity:7525649935401275392/) inspired the names and order of 01–21. Studies 22–36 extend that set. All clips were built in Blender for this project. These are keyframed demonstrations. Consult the [sources and limitations](skills/camera-techniques/references/sources.md) for the design references and the scope of each example.
+[Daniel Davis’s camera study](https://www.linkedin.com/feed/update/urn:li:activity:7525649935401275392/) inspired the names and order of 01–21. Studies 22–38 extend that set. The first 36 were built in Blender. Overlook uses original procedural geometry and animation rendered in Three.js, with editable Blender companions. The demo includes the Three.js MIT license. Consult the [sources and limitations](skills/camera-techniques/references/sources.md) for design references.
 
 [MIT License](LICENSE) · LordRasier

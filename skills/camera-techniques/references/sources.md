@@ -20,3 +20,7 @@
 - [Cinemachine Impulse Source](https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineImpulseSource.html) supports shaped directional impulses. The contact timing and spring parameters for 20–21 are authored examples.
 
 Technique titles are labels for this collection. References support the behavior or engineering decision. They do not validate each illustrative value, animation or test. The included license covers the reused series artwork and helper code. Third-party references remain separate.
+
+## Rig extensions
+
+[Unreal first-person rendering](https://dev.epicgames.com/documentation/en-us/unreal-engine/first-person-rendering) covers local and world geometry. [Cinemachine blends](https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineBlending.html) describes camera pairs, curves and durations. [Xbox guideline 117](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/117) informs comfort controls. The interruption and fallback policies in 37–38 are design guidance.

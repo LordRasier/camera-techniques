@@ -1,6 +1,6 @@
 # Integrating with an existing game
 
-Locate the active camera, player controller, animation interpolation, cut or respawn handling and render path. Match existing coordinates, units and lens convention. When a native rig already owns a feature, configure it there. Avoid stacking dead zones, look-ahead and smoothing in both engine and application.
+Trace camera, input, animation interpolation, respawn and rendering. Match coordinates, units and lens conventions. Configure existing native owners once.
 
 ## Reference update for an axis
 
@@ -17,20 +17,20 @@ def step(focus, current, player, radius, lead, half_life, dt, lo, hi):
     return focus, min(hi, max(lo, view)) if lo <= hi else (lo + hi) / 2
 ```
 
-Keep the unled focus as state. Pass a bounded, separately eased lead and center limits inset by the current half-view. Reset both focus and current on a warp. Shorten lag or enforce a final no-pass band for fast movers. For fixed pixel art keep continuous motion state and apply snapping only at the presentation layer.
+Keep unled focus. Bound and ease lead separately. Inset limits by half-view. Reset both states on warp. For fast actors reduce lag or enforce final hard band. Snap pixels only at presentation.
 
 ## Third person
 
-1. Resolve pivot and input heading before assistance. For a turn use the signed shortest angle atan2(sin(delta), cos(delta)). Detect true manual input after stick filtering.
-2. Build the current mode's desired boom and lens. Score alternate legal poses for visibility only when needed. For a switch, evaluate intermediate poses too.
-3. Sweep a sphere, box or lens-aware volume to the proposed position. Exclude only deliberate layers. If blocked, compress to the safe hit distance now. Ease recovery but never exceed the current clear length.
-4. Use target samples to measure visibility separately. A visible camera ray can coexist with a blocked weapon. Test the real muzzle path. Do not change damage or projectile origin to conceal a framing error.
-5. Apply bounded cosmetic motion. Reproject the subjects and recheck geometry. Render HUD using the final projection, except a deliberate stabilized sight.
+1. Resolve pivot and filtered input before assists. Shortest turn = atan2(sin(delta),cos(delta)).
+2. Evaluate boom, lens and any alternate poses. For switches solve intermediate poses too. See [eyes and rig transitions](rigs.md) for mode changes.
+3. Sweep lens-aware box or sphere, excluding deliberate layers only. Compress immediately. Smooth recovery within live clearance.
+4. Sample target visibility separately. Test actual muzzle path. Preserve damage and projectile origin.
+5. Bound feedback, reproject, retest clearance. Draw HUD from final view except a deliberate stabilized sight.
 
 ## Engine entry points
 
-- **Godot 4**. Camera2D drag margins, limits and smoothing cover simple follow. Inspect the actual screen center when smoothing is on. Keep Camera3D directly under SpringArm3D for its automatic camera shape, or supply a shape. Verify the collision mask. Use SubViewports for simultaneous co-op views.
-- **Unity Cinemachine 3**. Position Composer handles framing bands. Use Orbital Follow for orbit, Third Person Follow for shoulder, Group Framing for fit and Third Person Aim for stabilized sight. Separate Decollider body clearance from Deoccluder visibility. ClearShot selects among candidates. Coordinate the Brain update with the target's interpolation.
-- **Unreal**. Use a Spring Arm for collision-tested distance and one view owner for ordered modifiers. Separate view offsets, input and camera manager responsibilities. On a modifier transition blend from the current pose, log active sources and avoid duplicate lag.
+Confirm installed versions against [sources](sources.md).
 
-Check the project's installed versions before naming engine APIs. See [source notes](sources.md).
+- **Godot 4** Camera2D drag margins, limits, smoothing. Inspect actual screen center. Put Camera3D directly under SpringArm3D for automatic shape or supply one. Verify mask. Use SubViewports for co-op.
+- **Cinemachine 3** Position Composer bands, Orbital Follow, Third Person Follow, Group Framing, Third Person Aim. Decollider for clearance, Deoccluder for sight, ClearShot for selection. Sync Brain and target interpolation.
+- **Unreal** Spring Arm collision. Order modifiers under one manager. Separate input and offsets, log active sources, blend from current pose, avoid duplicate lag.

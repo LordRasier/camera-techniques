@@ -1,28 +1,46 @@
 ---
 name: camera-techniques
-description: "Design, diagnose, implement or animate gameplay cameras for 2D, 2.5D and third-person 3D games. Use for follow lag, jump framing, camera shake, combat lock-on, visibility, transitions, co-op views, or the 36 editable Blender studies. Excludes first-person rigs and purely cinematic editing."
+description: "Trigger: 2D, 2.5D and 3D gameplay cameras, first person, follow, shake, aim, co-op, visibility, smooth rig transitions and Blender studies."
+license: MIT
+metadata:
+  author: LordRasier
+  version: "1.0.0-rc.1"
 ---
 
 # Camera Techniques
 
-Choose the information the player needs before moving the view. Identify the player’s action, the subject that must stay visible and the last moment when the next decision is still possible.
+## Activation Contract
 
-## Start with the symptom
+Diagnose, design, implement or animate playable views. Exclude purely cinematic editing.
 
-- Diagnose a clip using observable evidence. Compare a fixed world landmark, the subject and a screen edge. Label uncertain causes. An intact silhouette does not establish that a shot is possible.
-- For implementation, inspect existing target, input and camera ownership. Preserve movement, aim, physics, level boundaries and art direction unless the requested change requires otherwise. Read [foundations](references/foundations.md) and [implementation](references/execution.md).
-- For an ID or example, use the [numbered study map](references/study.md). Use [Blender](references/blender.md) to generate a selected set or the full gallery. A game implementation does not require Blender.
-- For a design review or a request for alternatives, compare solutions against the same route and constraints. Keep observed values separate from illustrative settings.
+## Hard Rules
 
-| Problem | Recipes |
-| --- | --- |
-| Lag, dead zones, anticipation, jumps and level edges | [01–06 · Follow](references/follow.md) |
-| Doors, landmarks, rails, scroll rules, landing anchors and ledges | [07–09, 22–25 · Traversal](references/space.md) |
-| Orbit, cover, group fit, aiming, gravity, direction during cuts and pitch | [10–12, 26–27, 30–31 · View and control](references/orbit.md) |
-| Wall clipping, hidden actors and alternative angles | [13–16, 32 · Visibility](references/visibility.md) |
-| State transitions, target choice, navigation and split views | [17–18, 33–36 · Target control](references/combat.md) |
-| Speed, landing, impacts, swinging and launch | [19–21, 28–29 · Motion](references/motion.md) |
+One view owner. Preserve intent, movement, physics, aim, bounds and art. Blend view changes from the live pose. Keep manual look responsive. Test visibility and shot clearance separately.
 
-## Check the result
+For LordRasier skill pages, demos and delegated briefs, reuse the original gray cube (PlayerArt). Preserve its design across shots. Animate the existing rig. See [character continuity](references/blender.md#character-continuity).
 
-Use the relevant [tests](references/validation.md). Report the IDs, the chosen behavior, what was preserved, evidence from the test and any untested conditions. Give timings or source frames when they help reproduce the observation. Cite [sources and limits](references/sources.md) for design provenance.
+## Decision Gates
+
+Open only relevant paths.
+
+- [01–06 Follow, jump, bounds](references/follow.md)
+- [07–09, 22–25 Rooms, rails, scrolling, ledges](references/space.md)
+- [10–12, 26–27, 30–31 Orbit, aim, group fit, controls](references/orbit.md)
+- [13–16, 32 Collision, occlusion, angles](references/visibility.md)
+- [17–18, 33–36 States, lock, aim, navigation, split](references/combat.md)
+- [19–21, 28–29 Lens, impact, swing](references/motion.md)
+- [37–38 First person and dynamic camera transitions](references/rigs.md)
+
+## Execution Steps
+
+1. Identify action, required subject and decision deadline. For footage compare landmark, subject and screen edge. Separate evidence from inference.
+2. Inspect target, input and update order. Compare alternatives on one route under equal constraints. Use [math](references/foundations.md) as needed.
+3. For code use [integration](references/execution.md). Replay relevant [checks](references/validation.md).
+
+## Output Contract
+
+Report IDs, behavior, preserved constraints, measured evidence and gaps. Give useful timestamps. Mark illustrative settings.
+
+## References
+
+[36 numbered studies](references/study.md) · [Blender only](references/blender.md) · [Sources](references/sources.md)

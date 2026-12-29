@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Overlook · Camera Techniques</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--mint:#d3fb51;--ink:#0b171f;--soft:#a0b7bf;--edge:#2c404c}
+body{margin:0;background:radial-gradient(ellipse at 75% 24%,#18313b 0,transparent 62%),#09141d;color:#eff6f7;font:15px/1.4 "Segoe UI",Arial,sans-serif;min-height:100svh;display:grid;align-items:center}
+main{width:min(1230px,95%,calc(146vh + 40px));margin:24px auto}
+header,footer,.transport,.strip,.row{display:flex;align-items:center;gap:12px}header{justify-content:space-between;margin:0 0 19px}
+header strong{font-size:21px;letter-spacing:-.8px;display:flex;align-items:center;gap:15px}
+i{transform:skew(-16deg);display:inline-block;width:23px;height:20px;background:repeating-linear-gradient(to right,var(--mint) 0 5px, transparent 5px 9px);margin-left:3px}
+small,.code,label,time{font:600 12px/1.4 Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}
+header small{display:flex;align-items:center;gap:9px}header small:before{content:"";border-radius:8px;background:var(--mint);width:6px;height:6px}
+article{display:grid;grid-template-columns:minmax(0,1fr) 264px;border:1px solid var(--edge);border-radius:16px;background:#10212b;overflow:hidden;box-shadow:0 30px 72px #030c103d}
+section{min-width:0;background:#0e1c27;align-self:center}canvas{display:block;width:100%;height:auto;cursor:pointer}
+aside{border-left:1px solid var(--edge);padding:23px;display:flex;flex-direction:column;gap:19px}h1{font-size:31px;line-height:1.03;margin:6px 0 9px;letter-spacing:-1.2px}p{margin:0;color:#b2c7ce;font-size:14px}.code{color:var(--mint)}
+button{border:1px solid var(--edge);background:#162934;color:#e1edf1;border-radius:8px;font:600 14px "Segoe UI",Arial,sans-serif;cursor:pointer;padding:10px 12px}
+button:hover{border-color:#77969e}button:focus-visible,input:focus-visible{outline:3px solid #76d6dd;outline-offset:2px}button[aria-pressed=true]{color:var(--mint);border-color:#9aba48;background:#273c30}
+nav{display:grid;gap:7px}nav button{text-align:left}nav button b{font:600 13px Consolas,monospace;color:#8ca6af;padding-right:9px}nav button[aria-pressed=true] b{color:inherit}
+.strip{margin:0 18px;gap:10px}.strip button{flex:1;border:0;background:transparent;font-size:12px;text-align:left;padding:8px 0 4px;color:#91a9b5}.strip button:last-child{text-align:right}.strip button.active,.strip button:hover{color:var(--mint)}
+.transport{padding:0 18px 14px}input{width:100%;min-width:30px;accent-color:var(--mint);cursor:pointer}time{white-space:nowrap;letter-spacing:.01em;color:#bfd2d9}.transport button{min-width:52px;padding:8px}
+#play{min-width:72px;color:var(--ink);background:var(--mint);border-color:transparent}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mode button{padding:10px 5px;font-size:13px}
+hr{margin:0;border:0;border-top:1px solid var(--edge)}aside small{display:block;margin-bottom:8px}
+.meters{margin-top:auto;display:flex;justify-content:space-between;gap:8px}.meters div{flex:1}.meters strong{font:600 19px Consolas,monospace}.meters small{font-size:11px;margin:0 0 2px}
+footer{margin-top:14px;justify-content:space-between;color:#a4bdc5;font-size:13px;padding:0 3px}#error{padding:25px}
+@media(max-width:970px),(max-height:730px){aside{padding:17px;gap:14px}main{width:min(96%,1170px)}}
+@media(max-width:840px){article{display:block}main{margin:12px auto;width:95%}aside{border-left:0;border-top:1px solid var(--edge);gap:14px;padding:16px}h1{font-size:24px;margin:3px 0 5px}header{margin-bottom:10px}header strong{font-size:18px}header small,footer small,hr{display:none}nav,.mode{grid-template-columns:1fr 1fr}nav button,.mode button{font-size:13px;padding:11px 7px}nav button b{padding-right:5px}.strip,.transport{gap:6px}.transport{padding:0 9px 9px}.strip{margin:0 9px}.transport button{min-width:41px}#play{min-width:55px}time{font-size:10px}.meters{max-width:330px;gap:24px}.meters strong{font-size:16px}}
+</style></head>
+<body><main>
+<header><strong><i></i> Camera Techniques</strong><small>Real-time 3D · Alpine relay</small></header>
+<article><section>
+<canvas width="1200" height="795" aria-label="A cube crosses a floating bridge. A drone reveals the route around a broken span."></canvas>
+<div hidden id="error">This scene needs WebGL 2. Open either MP4 for the recorded camera path.</div>
+<div class="strip"><button data-t="0">Start</button><button data-t="3.15">Jump</button><button data-t="5.26">Ascent</button><button data-t="7.84">Survey</button><button data-t="9.32">Return</button><button data-t="11.14">Relay</button></div>
+<div class="transport"><button id="play">Play</button><input type="range" aria-label="Timeline" id="time" min="0" max="15" value="0" step="0.001"><time id="clock">00.00 / 15</time><button id="rate">1×</button></div>
+</section>
+<aside>
+<div><div class="code">Studies 37 — 38</div><h1>Overlook</h1><p>Find the gold relay. Watch the fork as the camera climbs onto the drone.</p></div>
+<div><small>Flight sequence</small>
+<nav><button data-id="37"><b>37</b>First person</button><button data-id="38"><b>38</b>Over the shoulder</button></nav></div>
+<hr>
+<div><small>Camera override</small>
+<div class="mode"><button data-mode="auto">Sequence</button><button data-mode="eyes">Eyes</button><button data-mode="shoulder">Shoulder</button><button data-mode="sky">Drone</button></div></div>
+<p>Pause anywhere to try a new view. Choose Sequence to rejoin the original path.</p>
+<div class="meters"><div><small>Height</small><strong id="height"></strong></div><div><small>Field of view</small><strong id="lens"></strong></div></div>
+</aside></article>
+<footer><span id="note"></span><small>15 s loop &nbsp; / &nbsp; 1 world unit = 1 m</small></footer>
+</main><script>/*bundle*/</script></body></html>

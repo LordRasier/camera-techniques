@@ -1,5 +1,13 @@
 # Blender studies
 
+## Character continuity
+
+Every LordRasier skill page featuring the pilot uses the same gray cube. Include this requirement and the asset path in each brief, including isolated tests. Reuse the PlayerArt hierarchy from a gallery scene, or generate it with the installed [gallery script](../scripts/blender_gallery.py) using study 28. For other engines, export this geometry and palette. Match front, side and rear views at rest before animating.
+
+Keep the beveled hull, visor, lime face, three roof stripes, front vents, plain sides and plain back. Animate gaze, brows, lids, smile, lean and compression with the existing controls. Keep equipment separate. Check thumbnails, GIFs, videos and editable sources against the same reference. This convention governs the example series. Preserve the developer's own character in their game.
+
+## Generate the studies
+
 Run from the skill folder using Blender 5.2.3 LTS or a compatible build. Use the local executable path if needed. Each command starts an independent process. No network, pip packages or script auto-run are required. Never run the startup reset in a live file. The generator checks for background mode, a clean unsaved scene, distinct IDs and a new .blend path.
 
 ```sh

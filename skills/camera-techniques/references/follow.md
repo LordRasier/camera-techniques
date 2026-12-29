@@ -4,60 +4,36 @@
 
 ## 01 Direct Follow
 
-**Use** Anchor the pilot when immediate control matters. A fixed screen point gives a stable read on input but transfers every movement to the scenery.
+For instant anchoring subtract desired world offset from rendered player pose. Pick a centered or biased safe-area anchor. In perspective add a boom and reproject the pivot. All motion transfers to scenery.
 
-**Build** Solve focus = sampled player position − desired on-screen offset in world units. Use the same interpolated pose as the renderer. In perspective use a pivot plus an arm and project the pivot back to the frame.
-
-**Tune** Choose a centered or biased anchor from the safe area. Disable lag and lead before comparing against #02.
-
-**Verify** Brake and reverse. Track the visor center against the tick while the posts slide. At a level edge allow #06 to override.
+**Check** Disable lag and lead. Brake and reverse against #02. Track visor versus tick and posts. Let #06 override at edges.
 
 ## 02 Damping
 
-**Use** Soften starts and stops when scenery accelerates too abruptly.
+Soften starts and stops once after movement per axis. Add (goal−current)(1−2^(−dt/h)), h half-life in seconds. Snap if h≤0. Carry spring velocity for momentum across goal changes.
 
-**Build** Update each axis with c += (goal − c) × (1 − 2^(−dt/h)), with half-life h in seconds. Snap for h ≤ 0. Filter the camera pose once after movement.
-
-**Tune** Measure the largest lag at running speed. For momentum across a goal change, carry spring velocity instead of chaining two filters.
-
-**Verify** Brake at the same marker as #01. Measure settling time and the smallest remaining margin before the next hazard. Repeat at different tick rates.
+**Check** Measure peak running lag, settling and warning margin when braking at #01's marker across tick rates.
 
 ## 03 Dead Zone
 
-**Use** Ignore little reversals and idle motion.
+Ignore idle reversals. Per axis e = player−focus. Advance focus by e−clamp(e,−r,r). For whole-body fit subtract half-size from each radius. Optionally soften entry inside a hard safety limit.
 
-**Build** Let e = player − focus. For each axis add e − clamp(e, −radius, radius) to focus. Subtract the subject half-size if the whole body must fit the box.
-
-**Tune** Use independent horizontal and vertical extents. A soft outer band can ease entry, with a final hard limit at the safety edge.
-
-**Verify** Move inside the rectangle, press both edges and release. The camera should hold its new location. The final return in this study resets the loop.
+**Check** Move within the box, push both edges and release. Hold the displaced focus. Final study return resets the loop.
 
 ## 04 Look-Ahead
 
-**Use** Show more runway in the direction of travel.
+Preview travel using separately smoothed velocity × preview seconds, capped below rear margin. Keep direction through small reversals using a threshold. Ignore fleeting dashes if they cause double swings.
 
-**Build** Compute a bounded lead from velocity times preview seconds. Smooth the lead separately before adding it to focus. Carry the previous sign through brief reversals.
-
-**Tune** Set a turn threshold and a lead cap smaller than the available rear margin. Ignore short dashes if they would swing the frame twice.
-
-**Verify** Backpedal, fake a turn, then run. Log frames of advance warning before a hazard. Use #26 if aim and travel disagree.
+**Check** Backpedal, fake a turn, run and count warning frames. Use #26 for opposing aim.
 
 ## 05 Vertical Framing
 
-**Use** Keep short hops legible while still allowing high climbs and falls.
+Hold a support band sized for ordinary hops. Follow overflow with separate ascent/descent limits. Reveal landing before commitment. Update reference on landing independently of #20.
 
-**Build** Hold a reference platform and a vertical band. Move on overflow using different rise and fall limits. Release the bottom bound early enough to show the intended landing.
-
-**Tune** Size the band against a normal jump. Apply landing changes to the reference, independently of impact motion in #20.
-
-**Verify** Compare identical jumps in #24. The first hop leaves the horizon still. Tall jumps should move the rising view before the feet touch down.
+**Check** Replay #24's jumps. Low hop keeps horizon still. Tall ascent lifts view before touchdown.
 
 ## 06 Camera Bounds
 
-**Use** Avoid showing the edge of authored content.
+Clamp center per axis to [min+halfView,max−halfView] after zoom. If inverted center and choose padding, cropping or zoom. Confine rotated footprints or irregular spaces explicitly.
 
-**Build** For a rectangular 2D level clamp the center to [min + halfView, max − halfView]. Recompute after zoom. If the interval inverts, center that axis and choose padding, crop or a different zoom explicitly.
-
-**Tune** Use the footprint of the rotated view or a camera confiner for irregular rooms. Include shake in the final bounds test.
-
-**Verify** Push into each corner at extreme zoom and the widest aspect. The pilot should leave center before the view crosses the flags.
+**Check** Include shake. Test corners, extreme zoom and widest aspect. Actor leaves center before flags expose void.
