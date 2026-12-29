@@ -36,6 +36,22 @@ class GalleryTests(unittest.TestCase):
                 with gif.open('rb') as stream:
                     self.assertIn(stream.read(6), (b'GIF87a', b'GIF89a'))
 
+    def test_featured_comparison(self):
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        preview = 'media/overlook-preview.gif'
+        film = 'media/Camera-Overlook-Compare.mp4'
+        intro = readme.split('## Gallery')[0]
+        self.assertTrue(f']({preview})]({film})' in intro, 'Link the synced preview to the full MP4')
+        self.assertGreaterEqual(intro.count('](' + film + ')'), 2)
+        self.assertEqual(intro.count('](' + preview + ')'), 1)
+        gif = ROOT / preview
+        self.assertLess(gif.stat().st_size, 10_000_000)
+        with gif.open('rb') as stream:
+            self.assertEqual(stream.read(6), b'GIF89a')
+            self.assertGreaterEqual(int.from_bytes(stream.read(2), 'little'), 760)
+        with (ROOT / film).open('rb') as stream:
+            self.assertEqual(stream.read(8)[4:], b'ftyp')
+
     def test_player_continuity(self):
         from json import loads
         model = loads((ROOT / 'drone/player.json').read_text(encoding='utf-8'))

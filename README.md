@@ -1,47 +1,36 @@
 # ![Camera Techniques by LordRasier](media/banner.png)
 
-**Make the next jump, threat or turn easier to read.** Explore 38 gameplay camera techniques with animated examples, implementation notes and editable Blender scenes.
+**38 gameplay camera studies for 2D and 3D games.** A Codex skill with working examples, tuning notes and editable Blender scenes.
 
-[Interactive drone demo](demo/overlook.html) · [Compare all 38](demo/index.html) · [Gallery](#gallery) · [Blender projects](#edit-in-blender) · [Install](#install)
+[**Install the skill**](#install) &nbsp; · &nbsp; [Browse all 38 studies](#gallery) &nbsp; · &nbsp; [Camera Lab](demo/index.html) &nbsp; · &nbsp; [Blender files](#edit-in-blender)
 
-## From the bridge to the drone
+[![A single jump in first person and over the shoulder. Both views rise to the same drone above the fork.](media/overlook-preview.gif)](media/Camera-Overlook-Compare.mp4)
 
-A gap stops the pilot at the fork. Look up to find a survey drone, follow it above the bridge and spot the gold relay on the left. The camera returns as the pilot rounds the corner. Both takes use exactly the same animated route.
+**[▶ Watch the full comparison · 15 seconds · 60 fps](media/Camera-Overlook-Compare.mp4)** &nbsp; · &nbsp; [Try the interactive demo](demo/overlook.html) &nbsp; · &nbsp; [Edit the shot](examples/Overlook.blend)
+
+## One jump, two views
+
+Watch the jump at **3 seconds**. On the left, the pilot’s eyes stay level through the jump. On the right, an offset camera keeps the landing visible past the pilot’s shoulder. Both takes follow the same route, frame for frame.
+
+At **5 seconds** a broken span blocks the way. Follow the drone up to spot the gold relay on the left. At **9 seconds** the camera starts back down, catching the pilot in motion.
+
+**Try interrupting the shot.** Download [Overlook](demo/overlook.html) and open it locally. Pause at **Ascent**, choose **Drone**, then select **Eyes** mid-flight. Watch where the new movement begins. Choose **Sequence** to rejoin the shot.
+
+## Gallery
+
+Open a group for animated previews, full clips and implementation notes. Red cubes mark opponents. Gold diamonds mark destinations or anchors.
+
+<details>
+<summary><strong>37–38 · First person and the drone handoff</strong></summary>
 
 | [37 First Person](skills/camera-techniques/references/rigs.md#37-first-person) · [MP4](media/clips/37-first-person.mp4) | [38 Dynamic Rig Transitions](skills/camera-techniques/references/rigs.md#38-dynamic-rig-transitions) · [MP4](media/clips/38-dynamic-rig-transitions.mp4) |
 | --- | --- |
 | ![The view enters the pilot's eyes, crosses the gap and follows the drone.](media/gallery/37-first-person.gif) | ![The camera rises from the pilot's shoulder and returns along the alternate route.](media/gallery/38-dynamic-rig-transitions.gif) |
 | Follow the jump with a level horizon. The suspension moves independently of the eye point. | Keep the fork in sight while the drone takes over. Watch the pilot lean into the return. |
 
-The GIFs show different excerpts. For a synchronized comparison, open **37** in [Camera Lab](demo/index.html) and select **Compare**. Each full take runs for 15 seconds at 60 fps.
+These excerpts show different moments. Use the [synchronized video](media/Camera-Overlook-Compare.mp4) to compare the two camera paths. See the [Overlook timeline](drone/README.md) for frame numbers.
 
-Download [Overlook](demo/overlook.html) and open it locally in a WebGL 2 browser. Pause at **Ascent**, select **Drone**, then select **Eyes** before the transition finishes. The new move starts from the current view. Select **Sequence** to rejoin the shot.
-
-[Edit both takes in Blender](examples/Overlook.blend) · [Animation controls and build instructions](drone/README.md)
-
-## The pilot across all 38 studies
-
-![The same dark gray cube from the front, three-quarter view, side and rear.](media/player-reference.png)
-
-Each skill page uses the same **PlayerArt** model whenever the pilot appears. The hull, visor, lime eyes, vents and three roof stripes stay consistent. The pilot shifts its gaze, leans into turns and compresses on landing. [Reuse the model and verify continuity](drone/README.md#shared-pilot).
-
-## Follow the swing
-
-![A dark cube raises its eyebrows, stretches through the low point and winks as the camera follows the arc.](media/gallery/28-swing-arc-framing.gif)
-
-Watch the horizon as the pilot passes through the bottom of the swing. The camera changes pitch to keep the next part of the arc visible. At the two highest points, look for the closed eyes and the wink. The hull and visor have their own animation controls, so you can change those poses without changing the route.
-
-[Read the swing recipe](skills/camera-techniques/references/motion.md#28-swing-arc-framing) · [Watch the MP4](media/clips/28-swing-arc-framing.mp4)
-
-## Compare two cameras
-
-Download [Camera Lab](demo/index.html) as a raw HTML file and open it locally. The player contains all 38 clips and works offline. Choose **05 Vertical Framing**, select **Compare**, then choose **24 Platform Snapping**. At **0.5×**, watch the platform edge as the pilot takes off. In 05 the view moves during tall jumps. In 24 it waits for the landing. With clips of different lengths, the second video changes speed to match the first video's relative progress.
-
-The [54-second overview](media/Camera-Techniques.mp4) and [study map](skills/camera-techniques/references/study.md) cover studies 01–36. The [Overlook timeline](drone/README.md) covers 37–38.
-
-## Gallery
-
-Expand a group to see its loops. Each title links to implementation guidance, tuning parameters and checks. The dark cube is the player. Red cubes mark opponents, and gold diamonds mark destinations or anchors.
+</details>
 
 <details>
 <summary><strong>01–04 · Following the player</strong></summary>
@@ -178,6 +167,20 @@ Expand a group to see its loops. Each title links to implementation guidance, tu
 
 </details>
 
+## Compare two cameras
+
+Download [Camera Lab](demo/index.html) and open it locally. It includes all 38 studies and works offline. Choose **05 Vertical Framing**, select **Compare**, then pick **24 Platform Snapping**. At **0.5×**, watch the platform edge. In 05 the view moves during tall jumps. In 24 it waits for the landing.
+
+When clips have different lengths, Camera Lab adjusts the second clip’s speed to keep both at the same point in their loops. For a quick tour of studies 01–36, see the [54-second overview](media/Camera-Techniques.mp4) or the [study map](skills/camera-techniques/references/study.md).
+
+## Follow the swing
+
+![A dark cube raises its eyebrows, stretches through the low point and winks as the camera follows the arc.](media/gallery/28-swing-arc-framing.gif)
+
+Watch the horizon as the pilot passes through the bottom of the swing. The camera changes pitch to keep the next part of the arc visible. At the two highest points, look for the closed eyes and the wink. The hull and visor have their own animation controls, so you can change those poses without changing the route.
+
+[Read the swing recipe](skills/camera-techniques/references/motion.md#28-swing-arc-framing) · [Watch the MP4](media/clips/28-swing-arc-framing.mp4)
+
 ## Install
 
 1. Copy [`skills/camera-techniques`](skills/camera-techniques) into `~/.codex/skills/` or the `skills` folder inside your custom `CODEX_HOME`.
@@ -188,9 +191,17 @@ The skill works independently. The bundled HTML files run offline. See the [Over
 
 ## Try a prompt
 
+> $camera-techniques Move from a shoulder view to a survey drone above a blocked bridge. Keep the fork visible, allow an interruption during the climb and return to the moving player.
+
 > $camera-techniques My platformer camera bobs on small hops and hides the next ledge on long jumps. Compare 05 and 24 and give me a test route for each.
 
 > $camera-techniques Build studies 20, 28 and 29 in a new Blender file. Show me which keys control the camera and which control the pilot.
+
+## The pilot across all 38 studies
+
+![The same dark gray cube from the front, three-quarter view, side and rear.](media/player-reference.png)
+
+Each skill page uses the same **PlayerArt** model whenever the pilot appears. The hull, visor, lime eyes, vents and three roof stripes stay consistent. The pilot shifts its gaze, leans into turns and compresses on landing. [Reuse the model and verify continuity](drone/README.md#shared-pilot).
 
 ## Edit in Blender
 
@@ -211,11 +222,12 @@ blender -b --factory-startup -noaudio --python-exit-code 1 -P skills/camera-tech
 
 ## Verify the collection
 
-Run these checks from the repository root. The first uses the Python standard library to check the catalog, links and embedded video files. The second opens the included project in a fresh Blender process to check framing, character motion and technique-specific behavior.
+Run these checks from the repository root. The first uses the Python standard library to check the catalog, links and embedded video files. The Blender checks cover the original gallery and the two Overlook scenes. See the [rebuild instructions](drone/README.md) for the live viewer and the comparison video.
 
 ```sh
 python tests/verify.py
 blender -b --factory-startup -noaudio --python-exit-code 1 -P skills/camera-techniques/scripts/verify_gallery.py -- examples/Camera-Techniques.blend all
+blender -b --factory-startup --disable-autoexec examples/Overlook.blend --python-exit-code 1 -P drone/verify_blender.py
 ```
 
 ## Credits and license

@@ -45,6 +45,7 @@ node drone/test.cjs
 node drone/build.cjs
 node drone/record.cjs
 python drone/previews.py
+python drone/compare.py
 python drone/gallery.py
 python tests/verify.py
 node drone/browser.test.cjs
@@ -53,4 +54,4 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P drone/bl
 blender -b --disable-autoexec Overlook-new.blend --python-exit-code 1 -P drone/verify_blender.py
 ```
 
-The MP4s sample 900 distinct times per study at 60 Hz. The two lighter GIFs show separate excerpts at 20 fps. Use the [comparison player](../demo/index.html) for synchronized playback.
+The MP4s sample 900 distinct times per study at 60 Hz. [compare.py](compare.py) places both complete shots side by side in the [15-second comparison](../media/Camera-Overlook-Compare.mp4). It builds the [README preview](../media/overlook-preview.gif) from the first 8.4 seconds of that same video, using FFmpeg with drawtext and a local bold font. Run `python drone/compare.py --preview-only` to keep the master. The two individual GIFs show separate excerpts at 20 fps. Use the [comparison player](../demo/index.html) for synchronized playback.
